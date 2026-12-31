@@ -30,7 +30,7 @@ jobs:
         run: |
           sha7="${GITHUB_SHA:0:7}"
           echo "sha7=$sha7" >> "$GITHUB_OUTPUT"
-          echo "image=${REGISTRY}/${IMAGE_NAME}:staging-${sha7}" >> "$GITHUB_OUTPUT"
+          echo "image=${REGISTRY}/${IMAGE_NAME,,}:staging-${sha7}" >> "$GITHUB_OUTPUT"
 
       - name: Require self-hosted domain vars
         env:
